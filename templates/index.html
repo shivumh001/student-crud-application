@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Stay Hotel | Registration</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(rgba(10, 15, 30, 0.65), rgba(10, 15, 30, 0.75)),
+                    url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+        background-size: cover;
+        min-height: 100vh;
+        color: #fff;
+    }
+
+    /* Navbar */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 40px;
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(6px);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    nav .logo {
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        color: #ffd166;
+    }
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+    }
+    nav ul li a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 15px;
+        position: relative;
+        transition: color 0.3s ease;
+    }
+    nav ul li a::after {
+        content: '';
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background: #ffd166;
+        transition: width 0.3s ease;
+    }
+    nav ul li a:hover {
+        color: #ffd166;
+    }
+    nav ul li a:hover::after {
+        width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+        text-align: center;
+        padding: 60px 20px 30px;
+        animation: fadeInDown 1s ease;
+    }
+    .hero h1 {
+        font-size: 42px;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+    .hero p {
+        font-size: 16px;
+        color: #e0e0e0;
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Container */
+    .container {
+        max-width: 950px;
+        margin: 20px auto 60px;
+        padding: 30px 35px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #ffd166;
+        border-bottom: 2px solid rgba(255,255,255,0.2);
+        padding-bottom: 10px;
+    }
+
+    form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+    form .full { grid-column: span 2; }
+
+    input, textarea {
+        padding: 12px 14px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.9);
+        color: #222;
+        transition: box-shadow 0.3s ease, transform 0.2s ease;
+    }
+    input:focus, textarea:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px #ffd166;
+        transform: translateY(-2px);
+    }
+
+    button {
+        background: linear-gradient(135deg, #ffd166, #ff9f43);
+        color: #2c2c2c;
+        border: none;
+        padding: 12px 26px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        box-shadow: 0 4px 14px rgba(255, 159, 67, 0.4);
+    }
+    button:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 8px 20px rgba(255, 159, 67, 0.6);
+    }
+    button:active {
+        transform: translateY(0) scale(0.98);
+    }
+
+    .cancel-btn {
+        display: inline-block;
+        margin-left: 12px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 14px;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.3s ease;
+    }
+    .cancel-btn:hover { border-color: #fff; }
+
+    /* Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+    th, td {
+        padding: 12px 14px;
+        text-align: left;
+        font-size: 14px;
+    }
+    th {
+        background: rgba(255, 209, 102, 0.25);
+        color: #ffd166;
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+    }
+    tbody tr {
+        background: rgba(255, 255, 255, 0.06);
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+    tbody tr:hover {
+        background: rgba(255, 255, 255, 0.16);
+        transform: scale(1.005);
+    }
+    td { border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+    .actions a {
+        margin-right: 12px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 6px;
+        transition: all 0.25s ease;
+    }
+    .edit-link { color: #4dd4ff; background: rgba(77,212,255,0.12); }
+    .edit-link:hover { background: #4dd4ff; color: #05202b; }
+    .delete-link { color: #ff6b6b; background: rgba(255,107,107,0.12); }
+    .delete-link:hover { background: #ff6b6b; color: #2b0505; }
+
+    /* Flash messages */
+    .flash {
+        padding: 12px 18px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        animation: slideIn 0.4s ease;
+    }
+    .flash.success { background: rgba(46, 204, 113, 0.25); color: #baffc9; border: 1px solid #2ecc71; }
+    .flash.error { background: rgba(231, 76, 60, 0.25); color: #ffc9c9; border: 1px solid #e74c3c; }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        font-size: 13px;
+        color: #ccc;
+        background: rgba(0,0,0,0.4);
+    }
+
+    @media (max-width: 700px) {
+        form { grid-template-columns: 1fr; }
+        form .full { grid-column: span 1; }
+        nav ul { gap: 15px; }
+        nav { padding: 15px 20px; flex-direction: column; gap: 10px; }
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">🏨 Grand Stay Hotel</div>
+    <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#form-section">Register</a></li>
+        <li><a href="#table-section">Guest List</a></li>
+    </ul>
+</nav>
+
+<div class="hero" id="hero">
+    <h1>Welcome to Grand Stay Hotel</h1>
+    <p>Guest Registration & Management Portal</p>
+</div>
+
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div id="form-section">
+        <h2>{{ 'Update Guest Details' if edit_row else 'New Guest Registration' }}</h2>
+        <form action="{% if edit_row %}{{ url_for('edit', reg_id=edit_row['id']) }}{% else %}{{ url_for('add') }}{% endif %}" method="POST">
+            <input type="text" name="name" placeholder="Full Name" value="{{ edit_row['name'] if edit_row else '' }}" required>
+            <input type="email" name="email" placeholder="Email Address" value="{{ edit_row['email'] if edit_row else '' }}" required>
+            <input type="text" name="phone" placeholder="Phone Number" value="{{ edit_row['phone'] if edit_row else '' }}" required>
+            <textarea name="address" placeholder="Address" class="full">{{ edit_row['address'] if edit_row else '' }}</textarea>
+            <div class="full">
+                <button type="submit">{{ '✔ Update Registration' if edit_row else '➕ Add Registration' }}</button>
+                {% if edit_row %}
+                    <a class="cancel-btn" href="{{ url_for('index') }}">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <div id="table-section">
+        <h2>Registered Guests</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in registrations %}
+                <tr>
+                    <td>{{ row['id'] }}</td>
+                    <td>{{ row['name'] }}</td>
+                    <td>{{ row['email'] }}</td>
+                    <td>{{ row['phone'] }}</td>
+                    <td>{{ row['address'] }}</td>
+                    <td class="actions">
+                        <a class="edit-link" href="{{ url_for('edit', reg_id=row['id']) }}">Edit</a>
+                        <a class="delete-link" href="{{ url_for('delete', reg_id=row['id']) }}" onclick="return confirm('Delete this guest record?');">Delete</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" style="text-align:center; padding: 20px;">No guests registered yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Grand Stay Hotel — Registration Portal
+</footer>
+
+</body>
+</html>
